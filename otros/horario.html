@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Horario</title>
+<link rel="stylesheet" href="./../css/estilo.css">
+</head>
+
+<a href="https://wa.me/34600000000?text=Hola%2C%20quiero%20reservar%20una%20mesa" 
+class="reservar-float" target="_blank">
+🍽️ Reservar mesa
+</a>
+
+<body>
+
+<header class="header">
+<h1>Sabores del Sur</h1>
+<nav>
+<a href="./../index.html">Inicio</a>
+<a href="menu.html">Menú</a>
+<a href="horario.html" class="active">Horario</a>
+<a href="nosotros.html">Nosotros</a>
+<a href="galeria.html">Galería</a>
+<a href="contacto.html">Contacto</a>
+</nav>
+</header>
+
+<div id="estado-hoy" class="estado-hoy"></div>
+
+<section class="hero small-hero">
+<div class="overlay">
+<h2>Horario de apertura</h2>
+<p class="sub">Consulta nuestros horarios por día</p>
+</div>
+</section>
+
+<section class="calendario">
+
+<h2>🧭 Horario semanal</h2>
+
+<div class="grid-calendario">
+
+<div class="dia cerrado">Lunes<br><span>Cerrado</span></div>
+<div class="dia">Martes<br><span>12-23h</span></div>
+<div class="dia">Miércoles<br><span>12-23h</span></div>
+<div class="dia">Jueves<br><span>12-23h</span></div>
+<div class="dia especial">Viernes<br><span>12-00h</span></div>
+<div class="dia especial">Sábado<br><span>12-00h</span></div>
+<div class="dia reducido">Domingo<br><span>12-16h</span></div>
+
+</div>
+
+</section>
+
+<footer class="footer">
+<p>© 2026 Sabores del Sur</p>
+</footer>
+
+<script>
+const hoy = new Date().getDay();
+const estado = document.getElementById("estado-hoy");
+
+let mensaje = "";
+
+switch(hoy) {
+  case 1:
+    mensaje = "❌ Hoy estamos cerrados";
+    break;
+  case 2:
+  case 3:
+  case 4:
+    mensaje = "✅ Hoy estamos abiertos de 12:00 a 23:00";
+    break;
+  case 5:
+  case 6:
+    mensaje = "🔥 Hoy horario extendido: 12:00 - 00:00";
+    break;
+  case 0:
+    mensaje = "⏰ Hoy abrimos de 12:00 a 16:00";
+    break;
+}
+
+estado.innerText = mensaje;
+</script>
+</body>
+</html>
